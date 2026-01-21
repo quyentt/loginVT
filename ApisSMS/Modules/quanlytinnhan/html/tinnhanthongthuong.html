@@ -1,0 +1,189 @@
+﻿<!-- Main content -->
+<section class="content aps-ql-tinnhan">
+    <div class="row aps-tinnhanthongthong-l">
+        <!-- /.left-content -->
+        <div class="col-sm-3 aps-tinnhanthongthong box-shadow">
+            <div class="zone-dangky" id="zone_dangky_toanha">
+                <div class="box box-solid box-search pd15 pb5">
+                    <div class="box-body pd0">
+                        <div class="col-sm-12 item-search d-flex">
+                            <input id="txtTuKhoa_TNTB_DG" class="form-control input-control-no" placeholder="Nhập từ khóa tìm kiếm" />
+
+                            <a id="btnSearch_TNTB_DG" class="btn btn-default btn-search-no">
+                             <i class="fa fa-search"></i> <span class="lang d-none" key="">Tìm kiếm</span></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="box box-solid  pd15 pt5">
+                <div class="box-header pd0">
+                    <h3 class="box-title" title="Đã duyệt/tổng số">
+                        <i class="fal fa-comments"></i> Tin nhắn <span style="color:#ff6a00">Thông báo</span> đã khởi tạo (<span id="lblTong_DaKhoiTao_TNTB">0</span>)
+                    </h3>
+                </div>
+                <div class="box-body  pd0 mt-15">
+                    <table id="tblTinNhanChoGui_TNTB" class="table table-strived">
+                        <tbody>
+                            <!-- load from js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-9 aps-tinnhanthongthong-r pl20">
+            <!-- box- Gui tin nhan -->
+            <div class="box box-solid box-shadow pd0 aps-Message-waiting-sent mb-20">
+                <div class="box-header with-border">
+                    <h3 class="box-title color-blue"><i class="fa fa-commenting-o"></i> Tin nhắn chờ gửi </h3>
+                </div>
+                <div class="box-body pd20">
+                    <div class="col-sm-12">
+                        <p id="zone_send_tntb">
+
+                        </p>
+                        <div style="border: 1px solid #f1f1f1; background:#f7f7f7">
+                            <div id="probar_GuiTin_TNTB">
+
+                            </div>
+                            <div id="notify_TNTB" style="text-align: center"></div>
+                            <div class="pull-right" id="action_send_tntb">
+                                <!--load tinhdiem.js-->
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-footer">
+                    <div class="col-sm-12 pull-right text-right">
+                        <a id="btnDeleteTinChoGui" class="btn btn-default"><i class="fa fa-trash"></i> Xóa tất cả tin chờ gửi</a>
+                    </div>
+                </div>
+            </div>
+            <!-- box- Tin nhắn đã gửi -->
+            <div id="zone_info_tndg_tntb" class="box box-solid zone-bus-tndg-tntb pd0 aps-message-sent mb-20">
+                <div class="box-header with-border">
+                    <h3 class="box-title color-green"><i class="fal fa-comment-lines color-green"></i> Tin nhắn đã gửi </h3>
+                </div>
+                <div class="box-body pd20">
+                    <div class="col-sm-12">
+                        <p>
+                            Bạn đã có <span class="badge bg-green" id="lblTong_TinNhanDaGui_TNTB"><i class="fa fa-refresh fa-spin"></i></span> tin nhắn đã gửi,
+                            xem <a href="#" id="btnDetail_DaGui_TNTB"><i><u>Chi tiết</u></i></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div id="zone_list_tndg_tntb" class="box box-solid zone-bus-tndg-tntb aps-message-sent-detail mb-20 pd0">
+                <div class="form-container-12">
+                    <div class="form-container">
+                        <div class="form-container-header bg-green">
+                            <div class="pull-left">
+                                <h3 class="fc-title color-active"><i class="fal fa-comment-lines"></i> Chi tiết tin nhắn đã gửi</h3>
+                            </div>
+                            <div class="pull-right">
+                                <a class="btn btn-default btnClose_TNDG btn-Close" href="#"><i class="fa fa-times"></i></a>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="form-container-body pd0" style="padding: 0 !important;">
+                            <div class="col-sm-12">
+                                <div class="input-group box-search pd20 d-flex" style="margin:0 !important;">
+                                    <input id="txtTuKhoa_TNTB_DG" class="form-control input-search" style="max-width: 680px !important;"  placeholder="Nhập từ khóa tìm kiếm" />
+                                    <span class="btn btn-default btn-search ml-10 poiter" id="btnSearch_TNTB_DG" title="Tìm kiếm" style="padding: 10px 12px !important;">
+                                        <i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span>
+                                    </span>
+                                </div>
+                                <div class="scroll-table-x pd20">
+                                    <table id="tblTinNhanDaGui_TNTB" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Số điện thoại</span></th>
+                                                <th class="td-left"><span class="lang" key="">Tiêu đề tin</span></th>
+                                                <th class="td-left"><span class="lang" key="">Nội dung tin</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="6" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                                            <!-- Load from tinnhanthongthuong.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- box- Tin nhắn đã gửi -->
+            <div id="zone_info_tnl_tntb" class="box box-solid zone-bus-tnl-tntb pd0 aps-message-error mb-20">
+                <div class="box-header with-border">
+                    <h3 class="box-title color-red"><i class="fal fa-comment-exclamation"></i> Tin nhắn lỗi </h3>
+                </div>
+                <div class="box-body">
+                    <div class="col-sm-12 pd20">
+                        <p>
+                            Đã có <span class="badge bg-red" id="lblTong_TinNhanLoi_TNTB">
+                            <i class="fa fa-refresh fa-spin"></i></span> tin nhắn đã gửi bị lỗi,
+                            xem <a id="btnDetail_GuiLoi_TNTB" href="#"><i><u>Chi tiết</u></i></a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div id="zone_list_tnl_tntb" class="box box-solid zone-bus-tnl-tntb  mb-20 aps-message-error-detail pd0">
+                <div class="form-container-12">
+                    <div class="form-container">
+                        <div class="form-container-header bg-red">
+                            <div class="pull-left">
+                                <h3 class="fc-title color-active"><i class="fal fa-comment-exclamation"></i> Chi tiết tin nhắn lỗi</h3>
+                            </div>
+                            <div class="pull-right">
+                                <a class="btn btn-default btnClose_TNL btn-Close" href="#"><i class="fa fa-times"></i></a>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="form-container-body">
+                            <div class="col-sm-12">
+                                <div class="scroll-table-x">
+                                    <table id="tblTinNhanLoi_TNTB" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Số điện thoại</span></th>
+                                                <th class="td-left"><span class="lang" key="">Tiêu đề tin</span></th>
+                                                <th class="td-left"><span class="lang" key="">Nội dung tin</span></th>
+                                                <th class="td-left"><span class="lang" key="">Lỗi</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="6" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                                            <!-- Load from tinnhanthongthuong.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/quanlytinnhan/scripts/tinnhanthongthuong.js?v=1.0.2.14"></script>
+<script src="/modules/quanlytinnhan/scripts/quanlytinnhan.js?v=1.0.0.15"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['TinNhanThongBao'] = new TinNhanThongBao();
+    main_doc['QuanLyTinNhan'] = new QuanLyTinNhan();
+    $(document).ready(function () {
+        main_doc.TinNhanThongBao.init();
+    });
+</script>

@@ -1,0 +1,49 @@
+﻿
+<section class="content">
+    <div class="row row-align">
+        <div class="col-lg-12">
+            <div class="titleSearch">
+                <p><span class="glyphicon glyphicon-equalizer"></span> Danh sách hàng đợi</p>
+            </div>
+            <div class="zone-action" style="margin-bottom:3px">           
+                <div style="margin-top:5px; padding-bottom:3px; width:50%; float: left">
+                    <a class="submit btn btn-default" id="btnRefresh"><i class="fa fa-refresh"></i> Tải lại</a>
+                </div>
+                <div style="margin-top:5px; padding-bottom:3px; width:25%; float: right;">
+                    <div class="input-group">
+                        <input type="text" id="txtQuickSearch" class="form-control" placeholder="Tìm nhanh..." />
+                        <span class="input-group-addon"><i class="glyphicon glyphicon-search"></i></span>
+                    </div>
+                </div>
+                <div style="clear:both"></div>
+            </div> 
+            <div class="scroll-table-x">
+                    <table id="tbldataQueueTask" class="table">
+                    <thead>
+                        <tr>
+                            <th style="width:40px; text-align:center">Stt</th>
+                            <th style="text-align:left">Tên tiến trình</th>
+                            <th style="text-align:left">Người thực hiện</th>
+                            <th style="text-align:center">Ngày thực hiện</th>
+                            <th style="text-align:center">Tổng dữ liệu xử lý</th>
+                            <th style="text-align:center">Tổng dữ liệu hoàn thành</th>
+                            <th style="text-align:center">Tình trạng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                        
+                    </tbody>
+                </table> 
+            </div> 
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/queuetask/scripts/progress.js?v=1.0.0.1"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['Progress'] = new Progress();
+    $(document).ready(function () {
+        main_doc.Progress.init();
+    });
+</script>

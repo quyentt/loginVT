@@ -1,0 +1,130 @@
+﻿
+<!-- Main content -->
+<section class="content">
+    <div class="row row-align">
+         <div class="col-lg-12">
+            <div class="area-search">
+                <div id="search" class="inputSearch collapse in">
+                    <!-- Bộ tìm kiếm -->
+                    <div class="col-sm-3 item-search">
+                        <select id="dropSearch_DuLieu" class="select-opt" style="width:100% !important">
+                            <option id="" value=""> -- Chọn dữ liệu -- </option>
+                        </select>
+                    </div>  
+                    <div class="col-sm-3 item-search">
+                        <input id="txtSearch_DauViec" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>  
+                    <div class="col-sm-3 item-search">
+                        <a id="btnSearch" class="btn btn-default"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                    <!-- Kết thúc bộ tìm kiếm -->                
+                </div>
+            </div>
+             <div class="clear"></div>
+        </div>
+    </div>
+    <div class="row row-align">
+        <div class="col-lg-12">
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li id="tab1" class="active"><a href="#tab_1" data-toggle="tab" aria-expanded="true"><i class="fa fa-users"></i> Đối tượng người dùng</a></li>
+                    <li id="tab2" class=""><a href="#tab_2" data-toggle="tab" aria-expanded="false"><i class="fa fa-map"></i> Dữ liệu điểm</a></li> 
+                    <li id="tab3" class=""><a href="#tab_3" data-toggle="tab" aria-expanded="false"><i class="fa fa-warning"></i> Cảnh cáo học tập</a></li> 
+                </ul>
+                <div class="tab-content">
+                    <!-- Danh sách đầu việc -->
+                    <div class="tab-pane active" id="tab_1">
+                        <div class="collapse in">
+                            <div class="row row-tab row-align">
+                                <div class="pull-left">
+                                    
+                                </div>
+                                <div class="pull-right">
+                                    <a id="btnInitial_Diem" class="btn btn-primary"><i class="fa fa-exchange"></i><span class="lang" key=""> Khởi tạo</span></a>
+                                    <a id="btnRefresh" class="btn btn-default lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="scroll-table-x">
+                                    <table id="tbldata_DT" class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                                                <th class="td-left"><span class="lang" key="">Lớp học</span></th>
+                                                <th class="td-left"><span class="lang" key="">Ngành học</span></th>
+                                                <th class="td-left"><span class="lang" key="">Khóa học</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="12" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                                            <!-- Load from kekhaidauviec.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Thêm mới đầu việc -->
+                    <div class="tab-pane" id="tab_2">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Modal SMS_ThongThuong-->
+<div class="modal fade" id="myModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title modal-name"><i class="fa fa-pencil"></i> Khởi tạo dữ liệu điểm</h4>
+                <input type="hidden" value="" />
+            </div>
+            <div class="modal-body">
+                <!--row 1-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Thời gian </span></p>
+                </div>
+                <div style="width:100%">
+                    <select id="dropThoiGian" class="select-opt">
+                        <option value="">-- Chọn thời gian --</option>
+                        <option value="">2017_2018</option>
+                    </select>
+                </div>
+                <!--row 2-->                                                                           
+                 <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Thời gian </span></p>
+                </div>
+                <div style="width:100%">
+                    <select id="dropHocKy" class="select-opt">
+                        <option value="">-- Chọn học kỳ --</option>
+                        <option value="">1</option>
+                        <option value="">2</option>
+                    </select>
+                </div>
+            </div>
+            <div id="notify" style="padding-left:15px; padding-right:15px;">
+                <div class="progress xs">
+                    <div class="progress-bar progress-bar-green" style="width: 70%;"></div>
+                  </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCancel"><i class="fa fa-times-circle"></i> Đóng</button>
+                <button type="button" class="btn btn-primary" id="btnSend"><i class="fa fa-calculator"></i> Thực hiện</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- page script -->
+<script src="/modules/khoitaodulieu/scripts/khoitaodulieu.js?v=1.0.0.2"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['DoiTuong'] = new DoiTuong();
+    $(document).ready(function () {
+        main_doc.DoiTuong.init();
+    });
+</script>

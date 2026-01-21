@@ -1,0 +1,108 @@
+﻿
+<!-- Main content -->
+<section class="content aps-doituong">
+    <div class="row box-shadow">
+        <!-- box search -->
+        <div class="col-lg-12 zone-dangky" id="zone_dangky_toanha">
+            <div class="box box-solid box-search aps-ketqua-search pt20 pl20 pr20 pb10">
+                <div class="box-body pd0">
+                    <div class="col-sm-5 item-search">
+                        <input id="txtSearch_DoiTuong" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>
+                    <div class="col-sm-3 item-search">
+                        <a id="txtSearch_DoiTuong" class="btn btn-default"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- box Danh sach -->
+        <div class="col-lg-12 aps-doituong-list">
+            <div class="pull-left">
+                <div class="group-title pb0">
+                    <p class="titleSearchContent">
+                        <i class="fa-light fa-rectangle-history-circle-user"></i>
+                        <span class="lang" key="">Danh sách</span>
+                    </p>
+                </div>
+            </div>
+            <div class="pull-right pr20 mt-10">
+                <a id="btnInitial_DoiTuong" class="btn btn-primary"><i class="fa-light fa-user-gear"></i><span class="lang" key=""> Khởi tạo</span></a>
+                <a id="btnRefresh_DoiTuong" class="btn btn-warning lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+            </div>
+            <div class="clear"></div>
+            <div class="scroll-table-x aps-doituong-table pl20 pr20 pb20 pt15">
+                <table id="tbldata_DT" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="td-fixed">Stt</th>
+                            <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                            <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                            <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                            <th class="td-left"><span class="lang" key="">Lớp học</span></th>
+                            <th class="td-left"><span class="lang" key="">Ngành học</span></th>
+                            <th class="td-left"><span class="lang" key="">Khóa học</span></th>
+                            <th class="td-center"><span class="lang" key="">Tình trạng người học</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="12" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                        <!-- Load from kekhaidauviec.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Modal SMS_ThongThuong-->
+<div class="modal fade" id="myModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title modal-name"><i class="fa fa-pencil"></i> Khởi tạo dữ liệu điểm</h4>
+                <input type="hidden" value="" />
+            </div>
+            <div class="modal-body">
+                <!--row 1-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Thời gian </span></p>
+                </div>
+                <div style="width:100%">
+                    <select id="dropThoiGian" class="select-opt">
+                        <option value="">-- Chọn thời gian --</option>
+                        <option value="">2017_2018</option>
+                    </select>
+                </div>
+                <!--row 2-->                                                                           
+                 <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Thời gian </span></p>
+                </div>
+                <div style="width:100%">
+                    <select id="dropHocKy" class="select-opt">
+                        <option value="">-- Chọn học kỳ --</option>
+                        <option value="">1</option>
+                        <option value="">2</option>
+                    </select>
+                </div>
+            </div>
+            <div id="notify" style="padding-left:15px; padding-right:15px;">
+                <div class="progress xs">
+                    <div class="progress-bar progress-bar-green" style="width: 70%;"></div>
+                  </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCancel"><i class="fa fa-times-circle"></i> Đóng</button>
+                <button type="button" class="btn btn-primary" id="btnSend"><i class="fa fa-calculator"></i> Thực hiện</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- page script -->
+<script src="/modules/khoitaodulieu/scripts/doituong.js?v=1.0.0.5"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['DoiTuong'] = new DoiTuong();
+    $(document).ready(function () {
+        main_doc.DoiTuong.init();
+    });
+</script>

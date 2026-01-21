@@ -1,0 +1,125 @@
+﻿
+<!-- Main content -->
+<section class="content aps-sms">
+    <div class="row box-shadow aps-capnhat-tt">
+        <!-- box search -->
+        <div class="col-lg-12 zone-dangky" id="zone_dangky_toanha">
+            <div class="box box-solid box-search aps-ketqua-search pt20 pl20 pr20 pb10">
+                <div class="box-body pd0">
+                    <div class="col-sm-6 item-search">
+                        <input id="txtSearch_CNTT" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>
+                    <div class="col-sm-3 item-search">
+                        <a id="txtSearch_CNTT" class="btn btn-default btn-search"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- box Danh sach -->
+        <div class="col-lg-12 aps-capnhat-list">
+            <div class="pull-left">
+                <div class="group-title pd0 pl20 pt20">
+                    <p class="titleSearchContent">
+                        <i class="fa-light fa-list-timeline"></i>
+                        <span class="lang" key="">Danh sách</span>
+                    </p>
+                </div>
+            </div>
+            <div class="pull-right pt10 pr20">
+                <div style="float:left; padding-left:5px;">
+                    <div class="dropdown">
+                        <button class="btn btn-primary dropdown-toggle" type="button" data-toggle="dropdown">
+                            <i class="fa fa fa-file-excel-o"></i> Truy/xuất <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a id="btnExport" href="javascript:void(0)"> Import dữ liệu</a></li>
+                            <li><a href="#">Export dữ liệu</a></li>
+                            <li><a href="#">...</a></li>
+                        </ul>
+                    </div> 
+                </div>
+                <div style="float:left; margin-left:10px;">
+                    <a id="btnRefresh_CNTT" class="btn btn-warning btnRefresh_CNTT">
+                        <i class="fa fa-refresh"></i> <span class="lang" key="CHUNG_TAILAI">Tải lại</span>
+                    </a>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <div class="clear"></div>
+            <div class="scroll-table-x mt-10 pl20 pr20 pb20">
+                <table id="tbldata_KKDV" class="table table-condensed table-hover">
+                    <thead>
+                        <tr>
+                            <th class="td-fixed">Stt</th>
+                            <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                            <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                            <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                            <th class="td-left"><span class="lang" key="">Lớp học</span></th>
+                            <th class="td-left"><span class="lang" key="">Ngành học</span></th>
+                            <th class="td-left"><span class="lang" key="">Khóa học</span></th>
+                            <th class="td-center"><span class="lang" key="">Tình trạng người học</span></th>
+                            <th class="td-center"><span class="lang" key="">Cập nhật</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!--Load from capnhatthongtin.js-->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Modal-->
+<div class="modal fade" id="myModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title modal-name" id="myModalLabel">Cập nhật thông tin</h4>
+                <input type="hidden" value="" id="txtIdTCQG" />
+            </div>
+            <div class="modal-body" id="capnhatthongtin">
+                <!--row 2-->                                                                           
+                <div style="width:100%">
+                    <div style="width:20%; float:left">
+                        <label style="font-weight:normal; text-decoration:underline"><span class="lang" key="">Số điện thoại: </span></label>
+                    </div>
+                    <div style="width:80%; float:right">
+                        <input type="text" id="txtSoDienThoai" class="form-control action-find" placeholder="Vui lòng nhập số điện thoại" />
+                        <a href="#" class="btn-find" id="btnSave"><i class="fa fa-pencil"></i></a>
+                    </div>
+                </div>
+                <div class="clear"></div>
+                <!--row 1-->       
+                <div style="width:100%;">
+                    <div class="scroll-table-x">
+                        <table id="tbldata_TTDK" class="table table-condensed table-hover">
+                            <thead>
+                                <tr>
+                                    <th colspan="3">Danh sách</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--Load from capnhatthongtin.js-->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>   
+                
+            </div>
+            <div id="notify" style="padding-left:15px; padding-right:15px;"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCancel"><i class="fa fa-times-circle"></i> Đóng</button>
+            </div>
+        </div>
+    </div>
+</div><!--End modal-->
+<!-- page script -->
+<script src="/modules/capnhatthongtin/scripts/capnhatthongtin.js?v=1.0.2.2"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['CapNhatThongTin'] = new CapNhatThongTin();
+    $(document).ready(function () {
+        main_doc.CapNhatThongTin.init();
+    });
+</script>

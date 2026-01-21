@@ -1,0 +1,165 @@
+﻿
+<style>
+    .btn-sms{
+    width:60px;
+    height:60px;
+    background:#4e8d42;
+    border-radius:50%;
+    text-align:center;
+    padding-top: 8px;
+    color: white !important;
+    cursor:pointer;
+    }
+    .btn-sms:hover{
+        background: #447a3a;
+        color:white;
+    }
+    .btn-sms-fixed{
+        position:fixed;
+        bottom: 50px;
+        right: 20px;
+    }
+    .title-sms{
+        font-weight: normal; 
+        text-decoration: underline;
+        font-style: italic;
+        margin-bottom: 7px;
+    }
+    .nav-tabs > .pull-right > .btn-default{
+        background: #f1f1f1 !important;
+        padding-top: 3px !important;
+        padding-bottom:3px !important;
+    }
+    .nav-tabs > .pull-right > .btn-primary{
+        background: #4e8d42 !important;
+        color: white;
+        padding-top: 3px !important;
+        padding-bottom:3px !important;
+    }
+    .ul-li-btn:hover{
+        background:#eae9e9 !important;
+    }
+    .nav-tabs > .pull-right > .btn-primary:hover{
+        background:#447a3a !important;
+        color:white;
+    }
+    .step-name{
+        font-style:italic;
+        font-weight:bold;
+        margin-top:5px;
+    }
+</style>
+<!-- Main content -->
+<section class="content aps-tinnhan">
+    <div class="row box-shadow">
+        <!-- box search -->
+        <div class="col-lg-12 zone-dangky" id="zone_dangky_toanha">
+            <div class="box box-solid  box-search aps-ketqua-search pt20 pl20 pr20 pb10">
+                <div class="box-body pd0">
+                    <div class="col-sm-5 item-search">
+                        <input id="txtTuKhoa_TinNhanDiem" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>
+                    <div class="col-sm-3 item-search">
+                        <a id="txtTuKhoa_TinNhanDiem" class="btn btn-default btn-search"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- box Danh sach -->
+        <div class="col-lg-12 aps-tinnhan-tab aps-tab-pane ">
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs pt10">
+                    <li id="tab1" class="active"><a href="#tab1_khoitaodiem" data-toggle="tab" aria-expanded="false"><i class="fa-light fa-message-sms"></i> Khởi tạo tin nhắn điểm</a></li>
+                    <li id="tab2" class=""><a href="#tab2_diemdatao" data-toggle="tab" aria-expanded="true"><i class="fa-light fa-message-lines"></i> Tin nhắn đã tạo (<span id="tab2_total_tnd">0</span>)</a></li>
+                    <li class="pull-right">
+                        <a id="btnRefresh_TinNhanDiem" class="btn btn-warning lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+                    </li>
+                </ul>
+                <div class="tab-content mt-20">
+                    <!-- Khoi tao -->
+                    <div class="tab-pane active" id="tab1_khoitaodiem">
+                        <div class="row row-tab row-align aps-form">
+                            <div class="col-lg-6">
+                                <!-- row 1 -->
+                                <div class="col-lg-12 ">
+                                    <p class="aps-form-lable" >
+                                        Tiêu đề tin
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input">
+                                    <input type="text" id="txtTieuDe" class="form-control" placeholder="Nhập tiêu đề tin" />
+                                </div>
+                                <!-- row 2 -->
+                                <div class="col-lg-12 mt-10">
+                                    <p class="aps-form-lable">
+                                        Năm học_học kỳ
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input">
+                                    <input type="text" id="txtHocKy" class="form-control" placeholder="Nhập năm học học kỳ: 2017_2018_1" />
+                                </div>
+                                     <!-- row 3 -->
+                                <div class="col-lg-12">
+                                    <p class="aps-form-lable mt-10">
+                                        Ký tự phân cách
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input" >
+                                    <textarea id="txtKyTuPhanCach" class="form-control" style="min-height: 168px" placeholder="Ký tự phân cách: /, #, ;, ..."></textarea>
+                                </div>
+                                <div class="clear"></div>
+
+                                <div class="col-lg-12 mt-15">
+                                    <div class="pull-right">
+                                        <a class="btn btn-primary" id="btnRewite_KhoiTaoDiem"><i class="fa-light fa-message-pen"></i> Viết lại</a>
+                                        <a class="btn btn-success ml-5" id="btnSave_KhoiTaoDiem"><i class="fa-light fa-message-check"></i> Khởi tạo</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="aps-sms-img text-center">
+                                    <img src="Upload/images/sms-01.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tin nhan da tao -->
+                    <div class="tab-pane" id="tab2_diemdatao">
+                        <div class="collapse in">
+                            <div class="row row-tab row-align">
+                                <div class="scroll-table-x">
+                                     <table id="tblTinNhanDiem" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Số điện thoại</span></th>
+                                                <th class="td-left"><span class="lang" key="">Tiêu đề tin</span></th>
+                                                <th class="td-left"><span class="lang" key="">Nội dung tin</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="6" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                                            <!-- Load from tinnhanthongthuong.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/khoitaodulieu/scripts/tinnhandiem.js?v=1.0.0.4"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['TinNhanDiem'] = new TinNhanDiem();
+    $(document).ready(function () {
+        main_doc.TinNhanDiem.init();
+    });
+</script>

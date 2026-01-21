@@ -1,0 +1,227 @@
+﻿
+<style>
+    .btn-sms{
+    width:60px;
+    height:60px;
+    background:#4e8d42;
+    border-radius:50%;
+    text-align:center;
+    padding-top: 8px;
+    color: white !important;
+    cursor:pointer;
+    }
+    .btn-sms:hover{
+        background: #447a3a;
+        color:white;
+    }
+    .btn-sms-fixed{
+        position:fixed;
+        bottom: 50px;
+        right: 20px;
+    }
+    .title-sms{
+        font-weight: normal; 
+        text-decoration: underline;
+        font-style: italic;
+        margin-bottom: 7px;
+    }
+    .nav-tabs > .pull-right > .btn-default{
+        background: #f1f1f1 !important;
+        padding-top: 3px !important;
+        padding-bottom:3px !important;
+    }
+    .nav-tabs > .pull-right > .btn-primary{
+        background: #4e8d42 !important;
+        color: white;
+        padding-top: 3px !important;
+        padding-bottom:3px !important;
+    }
+    .ul-li-btn:hover{
+        background:#eae9e9 !important;
+    }
+    .nav-tabs > .pull-right > .btn-primary:hover{
+        background:#447a3a !important;
+        color:white;
+    }
+    .step-name{
+        font-style:italic;
+        font-weight:bold;
+        margin-top:5px;
+    }
+</style>
+<!-- Main content -->
+<section class="content aps-tinnhanthongthuong">
+    <div class="row box-shadow">
+        <!-- box search -->
+        <div class="zone-dangky" id="zone_dangky_toanha">
+            <div class="box box-solid  box-search aps-ketqua-search pt20 pl20 pr20 pb10">
+                <div class="box-body pd0">
+                    <div class="col-sm-5 item-search">
+                        <input id="txtTuKhoa_TinNhan" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>
+                    <div class="col-sm-3 item-search">
+                        <a id="txtTuKhoa_TinNhan" class="btn btn-default"><i class="fa fa-search"></i>
+                            <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- box tab-->
+        <div class="col-lg-12 aps-tinnhanthongthuong-tab aps-tab-pane">
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li id="tab1" class="active"><a href="#tab1_khoitao" data-toggle="tab" aria-expanded="false"><i class="fal fa-sms"></i> Khởi tạo tin nhắn thông báo</a></li>
+                    <li id="tab2" class=""><a href="#tab2_tinnhandatao" data-toggle="tab" aria-expanded="true"><i class="fal fa-comment-lines"></i> Tin nhắn đã tạo (<span id="tab2_total">0</span>)</a></li>
+                    <li class="pull-right">
+                        <a id="btnRefresh_TinNhan" class="btn btn-warning lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+                    </li>
+                </ul>
+                <div class="tab-content mt-20">
+                    <!-- Khoi tao -->
+                    <div class="tab-pane active" id="tab1_khoitao">
+                        <div class="row row-tab row-align aps-form">
+                            <div class="col-lg-6 pr10">
+                                <!-- row 1 -->
+                                <div class="col-lg-12">
+                                    <p class="aps-form-lable">
+                                        Tiêu đề tin
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input">
+                                    <input type="text" id="txtTieuDe" class="form-control" placeholder="Nhập tiêu đề tin" />
+                                </div>
+                                <!-- row 2 -->
+                                <div class="col-lg-12 mt-10">
+                                    <p class="aps-form-lable">
+                                        Nôi dung tin
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input">
+                                    <textarea id="txtNoiDung" class="form-control" style="min-height: 168px" placeholder="Nhập nội dung tin"></textarea>
+                                </div>
+                                <!-- row 3 -->
+                                <div class="col-lg-12 mt-10">
+                                    <p class="aps-form-lable">
+                                        Ký tự phân cách
+                                    </p>
+                                </div>
+                                <div class="col-lg-12 aps-form-input">
+                                    <textarea id="txtKyTuPhanCach" class="form-control" style="min-height: 168px" placeholder="Ký tự phân cách: /, #, ;, ..."></textarea>
+                                </div>
+
+                                <!-- row 1 -->
+                                <div class="col-lg-12 mt-10">
+                                    <p class="aps-form-lable">
+                                        Phạm vi khởi tạo
+                                    </p>
+                                </div>
+                                <div class="col-lg-12">
+                                    <select id="dropPhamViKhoiTao" class="select-opt">
+                                        <option value="1">Toàn bộ</option>
+                                        <option value="0">Khác</option>
+                                    </select>
+                                </div>
+                                <!-- row 2 -khác -->
+                                <div id="zonePhamVi_Khac">
+                                    <div class="col-lg-12 mt-10">
+                                        <p class="aps-form-lable">
+                                            Vui lòng lựa chọn phạm vi khác!
+                                        </p>
+                                    </div>
+                                    <div class="col-lg-12">
+                                        <select id="dropHeDaoTao_TNTT" class="select-opt">
+                                            <option value="">-- Chọn hệ đào tạo --</option>
+                                        </select>
+                                    </div>
+                                    <div class="clear"></div>
+                                    <div class="col-lg-12">
+                                        <select id="dropKhoaDaoTao_TNTT" class="select-opt">
+                                            <option value="">-- Chọn khóa đào tạo --</option>
+                                        </select>
+                                    </div>
+                                    <div class="clear"></div>
+                                    <div class="col-lg-12">
+                                        <select id="dropNganhDaoTao_TNTT" class="select-opt">
+                                            <option value="">-- Chọn ngành đào tạo --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- row 3 -Import data from file -->
+                                <div class="col-lg-12 mt-10">
+                                    <p class="aps-form-lable">
+                                        - Hoặc -
+                                    </p>
+                                </div>
+                                <div class="clear"></div>
+                                <div class="col-lg-12">
+                                    <div class="panel-group">
+                                        <div class="col-sm-3 item-search">
+                                            <div class="dropdown" id="zonebtnTTTT">
+                                            </div>
+                                            <div class="dropdown" id="zonebtnTTTT_Import" style="float:left">
+                                                <button class="btn btn-success dropdown-toggle" type="button" data-toggle="dropdown">
+                                                    <i class="fa fa-cloud-upload"></i> Nhập dữ liệu từ file<span class="caret"></span>
+                                                </button>
+                                                <ul class="dropdown-menu form-container">
+                                                    <li><a class="btnImportWithProce" name="IMPORTWITHPROC_TINNHAN" title="Tin nhắn" href="#"> 1. Import tin nhắn</a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div style="clear:both"></div>
+                                </div>
+                                <div class="clear"></div>
+                                <!-- row 4 Action -->
+                                <div class="col-lg-12 mt-15" style="border-top: 1px solid #d1d1d1;">
+                                    <div class="pull-right mt-15">
+                                        <a class="btn btn-primary" id="btnRewite_KhoiTao"><i class="fal fa-comment-edit"></i> Viết lại</a>
+                                        <a class="btn btn-success ml-5" id="btnSave_KhoiTao"><i class="fal fa-comment-check"></i> Khởi tạo</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 pl10">
+                                <div class="aps-sms-noti-img text-center">
+                                    <img src="Upload/images/notification-message.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tin nhan da tao -->
+                    <div class="tab-pane" id="tab2_tinnhandatao">
+                        <div class="collapse in">
+                            <div class="row row-tab row-align">
+                                <div class="scroll-table-x">
+                                    <table id="tblTinNhan" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Số điện thoại</span></th>
+                                                <th class="td-left"><span class="lang" key="">Tiêu đề tin</span></th>
+                                                <th class="td-left"><span class="lang" key="">Nội dung tin</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td colspan="6" class="td-center">Không tìm thấy dữ liệu</td></tr>
+                                            <!-- Load from tinnhanthongthuong.js -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/khoitaodulieu/scripts/tinnhanthongthuong.js?v=1.0.2.3"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['TinNhanThongThuong'] = new TinNhanThongThuong();
+    $(document).ready(function () {
+        main_doc.TinNhanThongThuong.init();
+    });
+</script>

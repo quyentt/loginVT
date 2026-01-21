@@ -1,0 +1,199 @@
+﻿<!-- Main content -->
+<section class="content aps-sms">
+    <div class="row aps-thanhtoan-naptien">
+        <!-- /.left-content -->
+        <div class="col-sm-3 aps-thanhtoan-naptien-l box-shadow">
+            <!-- box search -->
+            <div class="box box-solid box-search pd15">
+                <div class="box-body pd0">
+                    <!-- Bộ tìm kiếm -->
+                    <div class="input-group">
+                        <input id="txtKeyWord_DoiTuong_TTNT" class="form-control" placeholder="Nhập từ khóa tìm kiếm"/>
+                        <span class="input-group-addon bg-default poiter" id="btnSearch_TTNT" title="Tìm kiếm">
+                            <i class="fa fa-search color-active"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- box Danh sach -->
+            <div class="box box-solid pd15">
+                <div class="box-header mt-0 mb-10 pd0">
+                    <h3 class="box-title pd0 mt-0" title="Đã duyệt/tổng số">
+                        <i class="fa fa-users"></i> Danh sách đăng ký (<span id="lblTong_DangKy_TTNT">0</span>)
+                    </h3>
+                </div>
+                <div class="box-body pd0">
+                    <div class="scroll-table-x">
+                        <table id="tblDoiTuong_TTNT" class="table table-condensed table-hover">
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="zone-cat-9 col-sm-9 aps-thanhtoan-naptien-r pl20">
+            <!-- box- Thong tin doi tuong dang ky -->
+            <div class="box box-solid box-shadow aps-info-useDK mt-0 pd0">
+                <div class="box-header with-border pd20 color-blue">
+                    <h3 class="box-title"><i class="fal fa-user-edit"></i> Thông tin người đăng ký </h3>
+                </div>
+                <div class="box-body pd20" style="padding-top: 15px !important;">
+                    <div class="col-sm-12">
+                        <div class="scroll-table-x aps-info-user">
+                            <table>
+                                <tbody>
+                                <tr>
+                                    <td class="td-left opacity-7" style="width:20%;">Họ tên</td>
+                                    <td class="td-left text-green" style="width:40%;">: <span id="lblHoTen_TTNT"></span>
+                                    </td>
+                                    <td class="td-right opacity-7" style="width:20%;"> Mã số SV</td>
+                                    <td class="td-left" style="width:40%;">: <span class="italic"
+                                                                                   id="lblMaSo_TTNT"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="td-left opacity-7" style="width:20%;"> Ngày sinh</td>
+                                    <td class="td-left" style="width:40%;">: <span class="italic" id="lblNgaySinh_TTNT">_/_/_</span>
+                                    </td>
+                                    <td class="td-right opacity-7" style="width:20%;"> Điện thoại</td>
+                                    <td class="td-left" style="width:40%;">: <span class="italic"
+                                                                                   id="lblSoDienThoai_TTNT"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="td-left opacity-7" style="width:20%;">Khoa quản lý</td>
+                                    <td class="td-left" style="width:40%;">: <span class="italic"
+                                                                                   id="lblKhoaQuanLy_TTNT"></span></td>
+                                    <td class="td-right opacity-7" style="width:20%;">Ngành học</td>
+                                    <td class="td-left" style="width:40%;">: <span class="italic"
+                                                                                   id="lblNganhHoc_TTNT"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="td-left bold color-green" style="width:20%;">TỔNG TIỀN ĐÃ NỘP</td>
+                                    <td class="td-left" style="width:40%;">: <span class="badge bg-light-blue"
+                                                                                   id="lblTongTienDaNop"></span></td>
+                                    <td class="td-right color-red bold" style="width:20%;">TỔNG TIỀN DƯ</td>
+                                    <td class="td-left" style="width:40%;">: <span class="badge bg-green"
+                                                                                   id="lblTongTienDu"></span></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- box- Lich su thanh toan -->
+            <div id="zone_list_ttnt" class="box box-solid zone-bus-ttnt aps-pay pd0">
+                <div class="box-header with-border pd20 pt10 pb10">
+                    <h3 class="box-title color-red pt-5 line-38">
+                        <i class="fal fa-money-check-edit-alt mt-10"></i> Lịch sử thanh toán </h3>
+                    <div class="pull-right" style="margin-top: 2px;">
+                        <a class="btn btn-primary btnNapTien"><i class="fa fa-plus"></i> Nạp tiền</a>
+                    </div>
+                </div>
+                <div class="box-body pd20">
+                    <div class="col-sm-12">
+                        <div class="scroll-table-x">
+                            <table id="tbldata_LichSu" class="table table-condensed table-hover">
+                                <thead>
+                                <tr>
+                                    <th class="td-fixed td-center">Stt</th>
+                                    <th class="td-left"><span class="lang" key="">Ngày nạp</span></th>
+                                    <th class="td-right"><span class="lang" key="">Số tiền (vnđ)</span></th>
+                                    <th class="td-center"><span class="lang" key="">Hủy nạp</span></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nạp tiền -->
+            <div id="zone_input_ttnt" class="box box-solid zone-bus-ttnt pd0 aps-pay-add">
+                <div class="form-container-12">
+                    <div class="form-container">
+                        <div class="form-container-header">
+                            <div class="pull-left">
+                                <h3 class="fc-title color-active">
+                                    <i class="fa-light fa-money-from-bracket"></i>
+                                    Nạp tiền</h3>
+                            </div>
+                            <div class="pull-right">
+                                <a class="btn btn-default btnClose_NapTien" href="#"><i class="fa fa-times"></i></a>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="form-container-body pd20 row">
+                            <div class="col-sm-4">
+                                <div class="aps-pay-img">
+                                    <img src="Upload/images/pay.png">
+                                </div>
+                            </div>
+                            <div class="col-sm-8 aps-form">
+                                <!--row 1-->
+                                <div class="aps-form-item mt-30" style="width:100%">
+                                    <div class="aps-form-lable text-right pr20" style="width:20%; float:left">
+                                        Số tiền (vnđ):
+                                    </div>
+                                    <div class="aps-form-input" style="width:80%; float:left">
+                                        <input type="text" id="txtSoTien" class="form-control" data-ax5formatter="money"
+                                               placeholder="Vui lòng nhập số tiền"/>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+                                <!--row 2-->
+                                <div class="aps-form-item" style="width:100%">
+                                    <div class="aps-form-lable text-right pr20" style="width:20%; float:left">
+                                        Email:
+                                    </div>
+                                    <div class="aps-form-input" style="width:80%; float:left">
+                                        <input type="text" id="txtEmail" class="form-control"
+                                               placeholder="Nội dung thanh toán"/>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+                                <!--row 3-->
+                                <div class="aps-form-item" style="width:100%">
+                                    <div class="aps-form-lable text-right pr20" style="width:20%; float:left">
+                                        Nội dung:
+                                    </div>
+                                    <div class="aps-form-input" style="width:80%; float:left">
+                                        <input type="text" id="txtMoTa" class="form-control"
+                                               placeholder="Nội dung thanh toán"/>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="form-container-footer">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <a class="btn btn-default btnClose_NapTien ml-10" href="#"><i
+                                            class="fa fa-times-circle"></i> Đóng</a>
+                                    <a class="btn btn-primary ml-10" href="#" id="btnSave_NapTien"><i
+                                            class="fa-light fa-envelope-open-dollar"></i> Nạp tiền</a>
+                                </div>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/thanhtoannaptien/scripts/thanhtoannaptien.js?v=1.0.0.7"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['ThanhToanNapTien'] = new ThanhToanNapTien();
+    $(document).ready(function () {
+        main_doc.ThanhToanNapTien.init();
+    });
+</script>

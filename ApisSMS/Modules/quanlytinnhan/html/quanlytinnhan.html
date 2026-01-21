@@ -1,0 +1,281 @@
+﻿
+<style>
+    .btn-sms{
+        width:60px;
+        height:60px;
+        background:#4e8d42;
+        border-radius:50%;
+        text-align:center;
+        padding-top: 8px;
+        color: white !important;
+        cursor:pointer;
+    }
+    .btn-sms:hover{
+        background: #447a3a;
+        color:white;
+    }
+    .btn-sms-fixed{
+        position:fixed;
+        bottom: 50px;
+        right: 20px;
+    }
+    .title-sms{
+        font-weight: normal; 
+        text-decoration: underline;
+        font-style: italic;
+        margin-bottom: 7px;
+    }
+    .nav-tabs > .pull-right > .btn-default{
+        background:#f1f1f1 !important;
+        padding-top: 3px !important;
+        padding-bottom:3px !important;
+    }
+    .ul-li-btn:hover{
+        background:#eae9e9 !important;
+    }
+</style>
+<section class="content">
+    <div class="row row-align">
+         <div class="col-lg-12">
+            <div class="area-search">
+                <div id="search" class="inputSearch collapse in">
+                    <!-- Bộ tìm kiếm -->
+                    <div class="col-sm-3 item-search">
+                        <select id="dropSearch_DuLieu" class="select-opt" style="width:100% !important">
+                            <option id="" value=""> -- Chọn dữ liệu -- </option>
+                        </select>
+                    </div>  
+                    <div class="col-sm-3 item-search">
+                        <input id="txtSearch_DauViec" class="form-control" placeholder="Nhập từ khóa tìm kiếm" />
+                    </div>  
+                    <div class="col-sm-3 item-search">
+                        <a id="btnSearch" class="btn btn-default"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                    <!-- Kết thúc bộ tìm kiếm -->                
+                </div>
+            </div>
+             <div class="clear"></div>
+        </div>
+    </div>
+    <div class="row row-align">
+        <div class="col-lg-12">
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li id="tab1" class="active"><a href="#tab_1" data-toggle="tab" aria-expanded="true"><i class="fa fa-commenting"></i> Tin nhắn thông thường</a></li>
+                    <li id="tab2" class=""><a href="#tab_2" data-toggle="tab" aria-expanded="false"><i class="fa fa-fax"></i> Tin nhắn điểm </a></li> 
+                    <li class="pull-right">
+                        <a id="btnDelete" class="btn btn-default"><i class="fa fa-trash"></i> <span class="lang" key="">Xóa</span></a>
+                    </li>
+                    <li class="pull-right">
+                        <a id="btnRefresh" class="btn btn-default lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <!-- Tin nhan thong thuong -->
+                    <div class="tab-pane active" id="tab_1">
+                        <div class="collapse in">
+                            <div class="row row-tab row-align">
+                                <div class="scroll-table-x">
+                                    <table id="tbldata_KKDV" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                                                <th class="td-center"><span class="lang" key="">Quê quán</span></th>
+                                                <th class="td-center"><span class="lang" key="">Nội dung</span></th>
+                                                <th class="td-center"><span class="lang" key="">Xóa</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="6">Không có dữ liệu tìm thấy!</td>
+                                            </tr>
+                                             <%--<tr>
+                                                <td class="td-fixed td-middle">1</td>
+                                                <td class="td-left td-middle"><span class="lang" key="">Hà Mạnh Trung</span></td>
+                                                <td class="td-center td-middle"><span class="lang" key="">10/10/1992</span></td>
+                                                <td class="td-center td-middle"><span class="lang" key="">Hà Tĩnh</span></td>
+                                                <td class="td-left td-middle">
+                                                    <span class="">Tiêu đề:</span> Thông báo nộp học phí <br />
+                                                    <span class="">Nội dung:</span> Sinh viên hoàn thành học phí trước ngày 30/12/2018 <br />
+                                                    <span class="">Nội dung:</span> Sinh viên hoàn thành học phí trước ngày 30/12/2018 <br />
+                                                </td>
+                                                <th class="td-center td-fixed td-middle"><span class="lang" key=""><a href="#"><i class="fa fa-trash"></i></a></span></th>
+                                            </tr>
+                                            <tr>
+                                                <td class="td-fixed td-middle">2</td>
+                                                <td class="td-left td-middle"><span class="lang" key="">Hà Quốc Thạch</span></td>
+                                                <td class="td-center"><span class="lang" key="">10/10/1991</span></td>
+                                                <td class="td-center td-middle"><span class="lang" key="">Hải Phòng</span></td>
+                                                <td class="td-left td-middle">
+                                                    <span class="">Tiêu đề:</span> Thông báo nộp học phí <br />
+                                                    <span class="">Nội dung:</span> Sinh viên hoàn thành học phí trước ngày 30/12/2018 <br />
+                                                </td>
+                                                <th class="td-center td-fixed td-middle"><span class="lang" key=""><a href="#"><i class="fa fa-trash"></i></a></span></th>
+                                            </tr>--%>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row row-tab row-align">
+                                 <div class="pull-right">
+                                     <div class="btn-sms btn-sms-fixed" id="btnWrite_SMS">
+                                        <a href="#" style="color:white">
+                                            <i class="fa fa-pencil"></i> <br />
+                                            <span>Soạn tin</span>
+                                        </a>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tin nhan diem -->
+                    <div class="tab-pane" id="tab_2">
+                        <div class="collapse in">
+                            <div class="row row-tab row-align">
+                                <div class="scroll-table-x">
+                                    <table id="tbldata_SMS_Diem" class="table table-condensed table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="td-fixed">Stt</th>
+                                                <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                                                <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                                                <th class="td-center"><span class="lang" key="">Quê quán</span></th>
+                                                <th class="td-center"><span class="lang" key="">Nội dung</span></th>
+                                                <th class="td-center"><span class="lang" key="">Xóa</span></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="6">Không có dữ liệu tìm thấy!</td>
+                                            </tr>
+                                             <%--<tr>
+                                                <td class="td-middle td-fixed">1</td>
+                                                <td class="td-middle td-left"><span class="lang" key="">Hà Mạnh Trung</span></td>
+                                                <td class="td-middle td-center"><span class="lang" key="">10/10/1992</span></td>
+                                                <td class="td-middle td-center"><span class="lang" key="">Hà Tĩnh</span></td>
+                                                <td class="td-middle td-left">
+                                                    <span class="">Toán:</span> 7 <br />
+                                                    <span class="">Lý:</span> 6 <br />
+                                                    <span class="">Hóa:</span> 6 <br />
+                                                </td>
+                                                <th class="td-middle td-center td-fixed"><span class="lang" key=""><a href="#"><i class="fa fa-trash"></i></a></span></th>
+                                            </tr>--%>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row row-tab row-align">
+                                 <div class="pull-right">
+                                     <div class="btn-sms btn-sms-fixed" id="btnWrite_SMS_Diem">
+                                        <a href="#" style="color:white">
+                                            <i class="fa fa-pencil"></i> <br />
+                                            <span>Soạn tin</span>
+                                        </a>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--Modal SMS_ThongThuong-->
+<div class="modal fade" id="myModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title modal-name"><i class="fa fa-pencil"></i> Soạn tin nhắn</h4>
+                <input type="hidden" value="" />
+            </div>
+            <div class="modal-body">
+                <!--row 1-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Người nhận </span></p>
+                </div>
+                <div style="width:100%">
+                    <input type="text" id="txtNguoiNhan" class="form-control action-find" placeholder="Chọn người nhận" />
+                    <a href="#" class="btn-find" id="btnSearch_NguoiNhan"><i class="fa fa-search fa-customer"></i></a>
+                </div>
+                <!--row 2-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Tiêu đề tin </span></p>
+                </div>
+                <div style="width:100%">
+                    <input type="text" id="txtTieuDeTin" class="form-control" placeholder="Nhập tiêu đề tin" />
+                </div>
+                <!--row 2-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Nội dung (60/1) </span></p>
+                </div>
+                <div style="width:100%">
+                    <textarea id="txtNoiDung" class="form-control" placeholder="Nhập nội dung tin nhắn">
+
+                    </textarea>
+                </div>
+            </div>
+            <div id="notify" style="padding-left:15px; padding-right:15px;"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCancel"><i class="fa fa-times-circle"></i> Đóng</button>
+                <button type="button" class="btn btn-primary" id="btnSend"><i class="fa fa-times-circle"></i> Gửi</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Modal SMS_Diem-->
+<div class="modal fade" id="myModal_SMS_Diem" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title modal-name"><i class="fa fa-pencil"></i> Soạn tin nhắn</h4>
+                <input type="hidden" value=""/>
+            </div>
+            <div class="modal-body">
+                <!--row 1-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Người nhận </span></p>
+                </div>
+                <div style="width:100%">
+                    <input type="text" id="txtNguoiNhan_Diem" class="form-control action-find" placeholder="Chọn người nhận" />
+                    <a href="#" class="btn-find" id="btnSearch_NguoiNhan_Diem"><i class="fa fa-search fa-customer"></i></a>
+                </div>
+                <!--row 2-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Điểm của năm học nào? </span></p>
+                </div>
+                <div style="width:100%">
+                    <input type="text" id="txtThoiGian_Diem" class="form-control action-find" placeholder="Chọn thời gian của năm tính điểm" />
+                    <a href="#" class="btn-find" id="btnSearch_ThoiGian_Diem"><i class="fa fa-plus fa-customer"></i></a>
+                </div>
+                <!--row 2-->                                                                           
+                <div style="width:100%">
+                    <p class="title-sms"><span class="lang" key="">Nội dung </span></p>
+                </div>
+                <div style="width:100%">
+                    <textarea id="txtNoiDung_Diem" class="form-control" placeholder="Nhập nội dung tin nhắn">
+
+                    </textarea>
+                </div>
+            </div>
+            <div id="notify_SMS_Diem" style="padding-left:15px; padding-right:15px;"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnCancel_SMS_Diem"><i class="fa fa-times-circle"></i> Đóng</button>
+                <button type="button" class="btn btn-primary" id="btnSend_SMS_Diem"><i class="fa fa-times-circle"></i> Gửi</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- page script -->
+<script src="/modules/quanlytinnhan/scripts/quanlytinnhan.js?v=1.0.0.0"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['QuanLyTinNhan'] = new QuanLyTinNhan();
+    $(document).ready(function () {
+        main_doc.QuanLyTinNhan.init();
+    });
+</script>

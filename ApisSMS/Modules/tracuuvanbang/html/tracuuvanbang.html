@@ -1,0 +1,102 @@
+﻿
+<style>
+    .input-group-addon{
+        cursor:pointer;
+    }
+    #content_search{
+        display:none;
+    }
+</style>
+<!-- Main content -->
+<section class="content">
+    <div class="row row-align">
+         <div class="col-lg-12">
+            <div class="area-search">
+                <div id="search" class="inputSearch collapse in">
+                    <!-- Bộ tìm kiếm -->
+                    <div class="col-sm-6 item-search">
+                        <div class="input-group">
+                            <input class="form-control" type="text" placeholder="Vui lòng nhập từ khóa tìm kiếm">
+                            <span class="input-group-addon">
+                                <i class="fa fa-angle-double-down"></i>
+                            </span>
+                        </div>
+                        <div id="content_search" style="width: 100%; background:#f1f1f1">
+                            <div class="col-sm-12"> Tiêu chí tìm kiếm</div>
+                            <div class="col-sm-6">
+                                <select class="select-opt">
+                                    <option>-- Chọn hệ --</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <select class="select-opt">
+                                    <option>-- Chọn khóa --</option>
+                                </select>
+                            </div>
+                            <div class="clear"></div>
+                            <div class="col-sm-6">
+                                <select class="select-opt">
+                                    <option>-- Chọn ngành --</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6">
+                                <select class="select-opt">
+                                    <option>-- Chọn lớp --</option>
+                                </select>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                    </div>   
+                    <div class="col-sm-3 item-search">
+                        <a id="btnSearch" class="btn btn-default"><i class="fa fa-search"></i> <span class="lang" key="">Tìm kiếm</span></a>
+                    </div>
+                    <!-- Kết thúc bộ tìm kiếm -->                
+                </div>
+            </div>
+             <div class="clear"></div>
+        </div>
+    </div>
+    <div class="row row-align">
+        <div class="col-lg-12">
+            <div class="pull-left">
+                <div class="group-title">
+                    <p class="titleSearchContent"><i class="fa fa-window-restore">
+                        </i> <span class="lang" key="">Danh sách</span>
+                    </p>
+                </div>                    
+            </div>
+            <div class="pull-right">
+                <a id="btnRefresh" class="btn btn-default lblRefresh"><i class="fa fa-refresh"></i> <span class="lang" key="">Tải lại</span></a>
+            </div>
+            <div class="clear"></div>
+            <div class="scroll-table-x">
+                <table id="tbldata_DT" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th class="td-fixed">Stt</th>
+                            <th class="td-center"><span class="lang" key="">Mã số</span></th>
+                            <th class="td-left"><span class="lang" key="">Họ tên</span></th>
+                            <th class="td-center"><span class="lang" key="">Ngày sinh</span></th>
+                            <th class="td-left"><span class="lang" key="">Lớp học</span></th>
+                            <th class="td-left"><span class="lang" key="">Ngành học</span></th>
+                            <th class="td-left"><span class="lang" key="">Khóa học</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td colspan="12" class="td-center">Không tìm thấy dữ liệu!</td></tr>
+                        <!-- Load from kekhaidauviec.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- page script -->
+<script src="/modules/tracuuvanbang/scripts/tracuuvanbang.js?v=1.0.0.0"></script>
+<script type="text/javascript">
+    var main_doc = {};
+    main_doc['TraCuuVanBang'] = new TraCuuVanBang();
+    $(document).ready(function () {
+        main_doc.TraCuuVanBang.init();
+    });
+</script>
